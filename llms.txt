@@ -1,0 +1,35 @@
+# AdaptiveChat (Adaptive LLM Chatbot)
+
+> AdaptiveChat is a document-chat product whose chatbot sets its own temperature for every message. It is orchestrated as a LangGraph state machine, routes each turn through input and output guardrails, and answers from documents the owner uploads, with sources cited.
+
+## What it does
+
+Fixed temperature makes a chatbot either too rigid for creative work or too loose for facts and code, so AdaptiveChat decides its temperature per message. In product mode it answers questions from uploaded PDF, DOCX, TXT and MD files: documents are extracted, chunked and indexed into a persistent knowledge base, answers carry their sources in the UI, and the model is instructed to admit when the documents do not contain the answer instead of guessing. Bring your own API key (OpenAI, Anthropic or Google), or run keyless in demo mode.
+
+## Key features
+
+- Per-message self-adjusting temperature, chosen by the pipeline rather than fixed
+- LangGraph orchestration with LangSmith tracing and LangExtract structured extraction
+- Retrieval with two engines: neural embeddings (OpenAI text-embedding-3-small or Google text-embedding-004) for semantic search, with a pure-Python TF-IDF fallback that works fully offline
+- Input and output guardrails on every turn
+- FastAPI backend with health, document upload, list, delete, chat and extraction endpoints, plus a web UI with a document sidebar and Docker packaging
+- 54 tests
+
+## Who it is for
+
+Developers building LLM applications who want a worked example of guardrails, retrieval and orchestration done as a state machine instead of a linear script.
+
+## Tech stack
+
+Python, LangChain, LangGraph, LangSmith, LangExtract, FastAPI. License: MIT.
+
+## Links
+
+- Repository: https://github.com/RahilSahu/adaptive-llm-chatbot
+- Live product: https://adaptivechat.vercel.app
+
+## Author
+Rahil Sahu, Penetration Tester and Application Security Engineer (4.8 years, TeamLease RegTech). Expertise: application security, VAPT, cloud security (AWS and Azure), AI security and LLM security, API security, OWASP.
+- Portfolio: https://rahilsahu-portfolio.netlify.app
+- GitHub: https://github.com/RahilSahu
+- LinkedIn: https://www.linkedin.com/in/rahilsahu
